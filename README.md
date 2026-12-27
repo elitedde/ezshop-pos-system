@@ -1,21 +1,22 @@
-# EZShop — Point of Sale Management System
+# EZShop
 
-A complete Point of Sale (POS) application built as a team project following a full Software Development Lifecycle, from requirements elicitation through design, implementation, testing, and delivery.
+We built a point-of-sale system in a team of four. It tracks stock, sales, returns and customer loyalty points in SQLite.
 
-**Team size:** 4 · **Language:** Java · **Build:** Maven · **Database:** SQLite
+## Following a sale through the system
 
-## Features
+The [requirements](Deliverables/RequirementsDocument.md) describe what the cashier can do. The [design document](Deliverables/DesignDocument.md) maps those operations to Java interfaces and sequence diagrams. The [implementation](main/java/it/polito/ezshop/data/EZShop.java) and [integration test report](Deliverables/IntegrationAPITestReport.md) show how we handled those operations in code.
 
-- **User management** — role-based access (admin, cashier, manager) with authentication
-- **Inventory management** — product catalog with barcode support, stock tracking, supplier orders
-- **Sales & returns** — transaction processing, receipt generation, return handling
-- **Customer loyalty** — customer cards, purchase history
-- **Accounting** — balance operations, revenue/expense tracking, financial reports
-- **Credit card validation** — Luhn algorithm for payment processing
+## Build and test
 
-## SDLC Deliverables
+Use JDK 8 and Maven. Keep the bundled GUI jar in `lib/`. Run the following from the repository root in a disposable checkout, since tests may change the local database.
 
-The full set of software engineering documents is in [`Deliverables/`](Deliverables/):
+```sh
+mvn clean test
+```
+
+Check the test count in the Maven output against the [test sources](test/java/it/polito/ezshop/). Some filenames fall outside Maven's default test patterns.
+
+## Project documents
 
 | Document | Description |
 |----------|-------------|
@@ -28,30 +29,3 @@ The full set of software engineering documents is in [`Deliverables/`](Deliverab
 | [Integration & API Test Report](Deliverables/IntegrationAPITestReport.md) | Integration strategy, API test cases |
 | [Dashboard](Deliverables/DashBoard.md) | Project metrics and quality indicators |
 | [TimeSheet](Deliverables/TimeSheet.md) | Hours tracking across project phases |
-
-## Project Structure
-
-```
-Software-Engineering-project/
-├── Deliverables/              # All SDLC documents (requirements, design, testing, etc.)
-│   └── res/gui/               # GUI prototype screenshots
-├── main/java/it/polito/ezshop/
-│   ├── EZShop.java            # Application entry point
-│   ├── data/                  # Domain model and data layer
-│   │   ├── EZShop.java        # Business logic (EZShopInterface impl)
-│   │   ├── EZShopDb.java      # SQLite persistence layer
-│   │   ├── *Impl.java         # Domain objects (User, Customer, Order, ...)
-│   │   └── *.java             # Interfaces
-│   └── exceptions/            # Custom exception hierarchy
-├── test/java/it/polito/ezshop/
-│   ├── EZTests/               # Unit tests (23 test classes)
-│   ├── acceptanceTests/       # End-to-end acceptance tests
-│   └── utilsTest/             # Utility function tests
-├── lib/ezshop-gui.jar         # GUI frontend
-├── pom.xml                    # Maven build configuration
-└── ezshop.db                  # SQLite database
-```
-
-## Tech Stack
-
-Java · Maven · JUnit · SQLite · Swing (GUI)
